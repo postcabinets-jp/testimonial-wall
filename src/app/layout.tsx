@@ -13,13 +13,12 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Testimonial Wall — 顧客レビュー収集・表示OSS',
-  description:
-    '顧客の声を収集して、そのままサイトに表示する。Senja / Testimonial.to のオープンソース代替。Next.js 15 + Supabase。',
+  title: "Testimonial Wall | POSTCABINETS",
+  description: "Collect customer testimonials, approve them, and embed them on your site. お客様の声を集め、承認した物をサイトに載せるアプリです。",
   openGraph: {
-    title: 'Testimonial Wall',
-    description: '顧客レビュー収集・表示OSS。Senjaの無料代替。',
-    type: 'website',
+    title: "Testimonial Wall",
+    description: "Collect customer testimonials, approve them, and embed them on your site. お客様の声を集め、承認した物をサイトに載せるアプリです。",
+    type: "website",
   },
 }
 

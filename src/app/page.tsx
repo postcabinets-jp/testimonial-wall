@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import cover from "../../docs/cover.png";
@@ -70,11 +69,6 @@ const features = [
     ]
   }
 ];
-
-export const metadata: Metadata = {
-  title: "Testimonial Wall | POSTCABINETS",
-  description: "Collect customer testimonials, approve them, and embed them on your site. お客様の声を集め、承認した物をサイトに載せるアプリです。",
-};
 
 export default function Home() {
   return (
