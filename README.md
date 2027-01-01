@@ -1,93 +1,123 @@
+<p align="center"><img src="docs/cover.png" alt="Testimonial Wall: Collect customer testimonials, approve them, and embed them on your site." width="100%"></p>
+
 # Testimonial Wall
 
-Open-source alternative to [Senja](https://senja.io) / [Testimonial.to](https://testimonial.to).
+**Collect customer testimonials, approve them, and embed them on your site.** Open-source, self-hosted alternative to Senja / Testimonial.to.
 
-顧客レビューを収集・管理・表示するためのセルフホスト型ツール。月額課金なし、収集数制限なし。
+お客様の声を集め、承認した物をサイトに載せるアプリです。Senja・Testimonial.toの代わりに、自分の環境で動かせるオープンソースです。
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fpostcabinets-jp%2Ftestimonial-wall&env=NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY&envDescription=Supabase%20project%20credentials&project-name=testimonial-wall&repository-name=testimonial-wall)
+[![CI](https://github.com/postcabinets-jp/testimonial-wall/actions/workflows/ci.yml/badge.svg)](https://github.com/postcabinets-jp/testimonial-wall/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-111111)](LICENSE)
+![TypeScript](https://img.shields.io/badge/TypeScript-111111?logo=typescript&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-111111?logo=nextdotjs&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-111111?logo=supabase&logoColor=white)
 
-## Features
+[English](#english) · [日本語](#日本語)
 
-- **収集フォーム** — URLを送るだけ。顧客が星評価・テキスト・役職を入力。認証不要。
-- **承認フロー** — 全レビューを管理画面で確認。承認/却下/注目設定をワンクリック。
-- **Wall of Love** — Masonry Grid / カルーセル / リストの3レイアウト。
-- **埋め込みウィジェット** — scriptタグ1行でどのサイトにも設置。Shadow DOM実装。
-- **マルチプロジェクト** — 複数のプロダクト・サイトを1アカウントで管理。
-- **制限なし** — 収集数、プロジェクト数、表示数すべて無制限。
+## English
 
-## Tech Stack
+> **Early stage.** This app has not had a security review. Try it, fork it, and build on it, but don't store real customer data in it yet.
 
-- **Next.js 16** (App Router, TypeScript strict)
-- **Supabase** (PostgreSQL + Auth + RLS)
-- **Tailwind CSS v4** + shadcn/ui
-- **Vercel** 対応
+### What it does
 
-## Quick Start
+- **Collection form** — customers submit a rating and text from a public link without an account
+- **Moderation** — approve, reject, feature or delete each testimonial, and filter by status
+- **Wall of Love** — a public page with grid, carousel or list layouts
+- **Embed** — add the wall to your site with a script tag or an iframe
+- **Projects** — manage several products from one account
+- **Display settings** — choose the layout and theme for each project
 
-### 1. Supabase プロジェクトを作成
+### Not built yet
 
-[supabase.com](https://supabase.com) で新規プロジェクトを無料で作成し、SQLエディタで以下を実行:
+- **Widget auto-resize** — the script listens for a height message the wall page never sends
+- **Tags** — a server action exists, but no screen edits tags
+- **Video testimonials** — not implemented
 
-```sql
--- supabase/migrations/001_initial_schema.sql の内容を全コピーして実行
-```
+### Run it locally
 
-### 2. 環境変数を設定
+You need Node.js 22 and a [Supabase](https://supabase.com) project.
 
-```bash
-cp .env.example .env.local
-# .env.local を編集して Supabase の URL と anon key を設定
-# 値は Supabase Dashboard → Project Settings → API で確認
-```
+1. Clone and install.
 
-### 3. 依存関係インストールと起動
+   ```bash
+   git clone https://github.com/postcabinets-jp/testimonial-wall.git
+   cd testimonial-wall
+   npm install
+   ```
 
-```bash
-npm install
-npm run dev
-```
+2. Run the migration in the Supabase SQL editor.
 
-`http://localhost:3000` でアクセス可能。
+   - `supabase/migrations/001_initial_schema.sql`
 
-### Vercel へのワンクリックデプロイ
+3. Create `.env.local`.
 
-上の "Deploy with Vercel" ボタンをクリック → Supabase の URL / anon key を入力 → デプロイ完了。
+   ```bash
+   NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 
-## 埋め込み方法
+   # optional / 任意
+   NEXT_PUBLIC_APP_URL=http://localhost:3000
+   ```
 
-管理画面でプロジェクトを作成後、`/dashboard/[id]/embed` でコードを取得:
+4. Start the app and open http://localhost:3000.
 
-```html
-<!-- あなたのサイトの </body> 直前に貼り付け -->
-<div id="testimonial-wall" data-project="your-project-slug"></div>
-<script src="https://your-domain.vercel.app/widget.js" async></script>
-```
+   ```bash
+   npm run dev
+   ```
 
-## 画面構成
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fpostcabinets-jp%2Ftestimonial-wall&env=NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY&project-name=testimonial-wall)
 
-| パス | 内容 | 認証 |
-|------|------|------|
-| `/` | ランディングページ | 不要 |
-| `/register` `/login` | 認証 | 不要 |
-| `/dashboard` | プロジェクト一覧 | 必須 |
-| `/dashboard/[id]` | テスティモニアル管理（承認/却下/フィルター） | 必須 |
-| `/dashboard/[id]/embed` | 埋め込みコード生成 | 必須 |
-| `/dashboard/[id]/settings` | プロジェクト設定 | 必須 |
-| `/collect/[slug]` | 公開収集フォーム（顧客が記入） | 不要 |
-| `/wall/[slug]` | 公開 Wall of Love | 不要 |
+### Stack and tests
 
-## Environment Variables
+Next.js 16 · React 19 · TypeScript 5 · Supabase · Tailwind CSS 4 · shadcn/ui · Zod 4 · Vitest 4
 
-| 変数名 | 説明 |
-|--------|------|
-| `NEXT_PUBLIC_SUPABASE_URL` | SupabaseプロジェクトのURL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key (公開鍵) |
-| `NEXT_PUBLIC_APP_URL` | デプロイ先URL (例: https://testimonial-wall.vercel.app) |
+`npm test` runs unit tests for input validation. There are no end-to-end tests yet.
+
+## 日本語
+
+> **開発の初期段階です。** セキュリティの専門的な確認は受けていません。試用や改造は自由ですが、実際の顧客データはまだ入れないでください。
+
+### できること
+
+- **収集フォーム**: 公開URLからログインなしで星と感想を投稿
+- **承認管理**: 承認、却下、注目、削除と状態での絞り込み
+- **公開の一覧ページ**: グリッド、カルーセル、リストの3配置
+- **埋め込み**: scriptタグかiframeで自分のサイトに載せる
+- **複数プロジェクト**: 1つのアカウントで製品ごとに管理
+- **表示設定**: プロジェクトごとに配置と配色を選ぶ
+
+### まだできないこと
+
+- **ウィジェットの高さ自動調整**: 公開ページが高さを送らない
+- **タグ**: 保存処理はあるが編集する画面がない
+- **動画でのお客様の声**: 未実装です
+
+### 手元で動かす
+
+Node.js 22と[Supabase](https://supabase.com)のプロジェクトが必要です。
+
+1. コードを取得して、必要なパッケージを入れます。
+
+   ```bash
+   git clone https://github.com/postcabinets-jp/testimonial-wall.git
+   cd testimonial-wall
+   npm install
+   ```
+
+2. SupabaseのSQLエディタで、次のファイルを実行します。
+
+   - `supabase/migrations/001_initial_schema.sql`
+
+3. 上の英語の手順3と同じ内容で`.env.local`を作ります。
+
+4. `npm run dev`で起動し、http://localhost:3000 を開きます。
+
+`npm test`で入力チェックの単体テストが動きます。画面を通したテストはまだありません。
 
 ## License
 
-MIT
+[MIT](LICENSE)
 
 ---
 
-Built by [POST CABINETS](https://postcabinets.co.jp) — Webマーケティング支援
+Built by [POSTCABINETS](https://post-cabinets.com) in Osaka, Japan. More projects: [github.com/postcabinets-jp](https://github.com/postcabinets-jp)

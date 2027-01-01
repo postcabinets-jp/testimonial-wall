@@ -32,7 +32,7 @@ export async function createProject(formData: FormData) {
 
   const { name, description } = parsed.data
 
-  const baseSlug = generateSlug(name)
+  const baseSlug = generateSlug(name) || `project-${Date.now().toString(36)}`
   let slug = baseSlug
   let attempt = 0
 
